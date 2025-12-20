@@ -42,12 +42,9 @@ while True:
     # Printing RAW HTTP REQUEST TO TERMINAL (FOR DEBUGGING AND REQUIREMENT)
     print("HTTP Request from", addr, "is :")
     print(request)
-    print("-----------------------------------------------------")
+    print("  ")
+    print("  ")
 
-    # Checking IF REQUEST IS EMPTY
-    if not request:
-        conn.close()
-        continue
 
     # Parsing THE REQUEST LINE (FIRST LINE OF HTTP REQUEST)
     request_line = request.split("\r\n")[0]
@@ -187,9 +184,17 @@ while True:
         with open("users.txt", "a") as f:
             f.write(f"{username}:{hashed_password}\n")
 
-        response_body = "<html><body><h1>Registration Successful</h1></body></html>"
-        response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + response_body
-        conn.sendall(response.encode())
+        # Serve a dedicated registration success page and inject the username
+        try:
+            with open("register_success.html", "r", encoding="utf-8") as f:
+                page = f.read()
+            page = page.replace("{{username}}", username)
+            response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + page
+            conn.sendall(response.encode())
+        except FileNotFoundError:
+            response_body = "<html><body><h1>Registration Successful</h1></body></html>"
+            response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + response_body
+            conn.sendall(response.encode())
 
     # Handling LOGIN FORM SUBMISSION (POST METHOD)
     elif page_requested == "login" and "POST" in request_line:
@@ -222,14 +227,11 @@ while True:
             session_id = str(uuid.uuid4())
             sessions[session_id] = username
 
-            with open("protected.html", "r", encoding="utf-8") as f:
-                page = f.read()
-
+            # Set cookie and redirect to the protected page so the URL changes
             response = (
-                "HTTP/1.1 200 OK\r\n"
-                "Content-Type: text/html; charset=utf-8\r\n"
-                f"Set-Cookie: session_id={session_id}; HttpOnly\r\n\r\n"
-                + page
+                "HTTP/1.1 302 Found\r\n"
+                f"Set-Cookie: session_id={session_id}; HttpOnly\r\n"
+                "Location: /protected.html\r\n\r\n"
             )
         else:
             response = (
@@ -239,26 +241,23 @@ while True:
             )
 
         conn.sendall(response.encode())
+        continue
 
     # Handling ACCESS TO PROTECTED PAGE
     elif page_requested == "protected.html":
 
         cookie = ""
 
-        # Extracting COOKIE FROM REQUEST HEADERS
         for line in request.split("\r\n"):
             if line.startswith("Cookie:"):
                 cookie = line
 
-        # Checking IF SESSION EXISTS AND IS VALID
         if "session_id=" in cookie:
             session_id = cookie.split("session_id=")[1]
             if session_id in sessions:
-
                 with open("protected.html", "r", encoding="utf-8") as f:
                     page = f.read()
-
-                response = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\n\r\n" + page
+                response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + page
                 conn.sendall(response.encode())
             else:
                 conn.sendall(b"HTTP/1.1 401 Unauthorized\r\n\r\n")
@@ -267,6 +266,7 @@ while True:
 
     # Handling LOGOUT REQUEST AND REMOVING SESSION
     elif page_requested == "logout":
+
 
         cookie = ""
 
@@ -278,10 +278,11 @@ while True:
             session_id = cookie.split("session_id=")[1]
             sessions.pop(session_id, None)
 
+        # Delete cookie and redirect to home
         response = (
-            "HTTP/1.1 200 OK\r\n"
-            "Set-Cookie: session_id=deleted; Max-Age=0\r\n\r\n"
-            "<h1>Logged out</h1>"
+            "HTTP/1.1 302 Found\r\n"
+            "Set-Cookie: session_id=deleted; Max-Age=0; HttpOnly\r\n"
+            "Location: /main_en.html\r\n\r\n"
         )
         conn.sendall(response.encode())
 
