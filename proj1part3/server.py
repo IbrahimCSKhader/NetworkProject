@@ -260,9 +260,21 @@ while True:
                 response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + page
                 conn.sendall(response.encode())
             else:
-                conn.sendall(b"HTTP/1.1 401 Unauthorized\r\n\r\n")
+                try:
+                    with open("unauthorized.html", "r", encoding="utf-8") as f:
+                        page = f.read()
+                    response = "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + page
+                    conn.sendall(response.encode())
+                except FileNotFoundError:
+                    conn.sendall(b"HTTP/1.1 401 Unauthorized\r\n\r\n")
         else:
-            conn.sendall(b"HTTP/1.1 401 Unauthorized\r\n\r\n")
+            try:
+                with open("unauthorized.html", "r", encoding="utf-8") as f:
+                    page = f.read()
+                response = "HTTP/1.1 401 Unauthorized\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + page
+                conn.sendall(response.encode())
+            except FileNotFoundError:
+                conn.sendall(b"HTTP/1.1 401 Unauthorized\r\n\r\n")
 
     # Handling LOGOUT REQUEST AND REMOVING SESSION
     elif page_requested == "logout":
