@@ -1,19 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    login page
-    <form action="/login" method="post">
-        <h2>Login</h2>
-        <label for="username">Username:</label>
-        <input type="text" id="username" name="username" required><br><br>
-        <label for="password">Password:</label>
-        <input type="password" id="password" name="password" required><br><br>
-        <input type="submit" value="Login">
-    </form>
-</body>
-</html>
+<div class="box form-box">
+  <h2>Login</h2>
+  <link rel="stylesheet" href="loginstyle.css">
+
+  <form class="form" action="/login" method="post">
+    <div>
+      <label>Username</label>
+      <input type="text" name="username">
+    </div>
+
+    <div>
+      <label>Password</label>
+      <input type="password" name="password">
+    </div>
+
+    <button type="submit">Login</button>
+
+    <div class="form-footer">
+      Dont have an account?
+      <a href="/register">Register</a>
+    </div>
+  </form>
+</div>

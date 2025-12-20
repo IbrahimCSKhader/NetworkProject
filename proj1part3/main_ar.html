@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ENCS3320-My Tiny Webserver 25/26</title>
+    <title>ENCS3320 - خادم الويب الصغير 25/26</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -12,142 +12,114 @@
 
         <section class="box welcome-box">
             <h1>
-                Welcome to our course 
-                <span class="blue-text">Computer Networks, This is a tiny webserver</span>
+                مرحبًا بكم في مساقنا
+                <span class="blue-text">شبكات الحاسوب، هذا خادم ويب صغير</span>
             </h1>
-            
         </section>
 
         <section class="box">
-            <h2>HTTP Cache Summary (RFC 2616)</h2>
+            <h2>ملخص التخزين المؤقت في HTTP (RFC 2616)</h2>
             <p>
-                HTTP caching is used to improve system performance by storing frequently accessed data
-                in fast storage locations. Cache memory reduces the time needed to retrieve data from
-                main memory, which speeds up CPU operations and overall system performance.
+                يُستخدم التخزين المؤقت في HTTP لتحسين أداء النظام من خلال تخزين البيانات
+                التي يتم الوصول إليها بشكل متكرر في مواقع تخزين سريعة. يساعد ذلك على
+                تقليل زمن الوصول إلى البيانات، مما يؤدي إلى تحسين سرعة المعالجة والأداء العام للنظام.
             </p>
             <p>
-                Cache-Control headers define the rules for how web resources are cached, who is allowed
-                to cache them, and how long they remain valid before expiration. Cache expiration ensures
-                that cached data is automatically invalidated after a certain time, preventing outdated
-                content from being served.
+                تحدد ترويسات Cache-Control القواعد الخاصة بكيفية تخزين موارد الويب،
+                ومن يُسمح له بتخزينها، ومدة صلاحيتها قبل انتهاء الصلاحية.
+                يضمن انتهاء الصلاحية عدم تقديم محتوى قديم للمستخدم.
             </p>
             <p>
-                Freshness determines whether cached data can be used directly without contacting the
-                server, while validation checks with the origin server to confirm that cached content is
-                still up to date using headers such as ETag or Last-Modified.
+                تشير خاصية الحداثة (Freshness) إلى ما إذا كان يمكن استخدام البيانات المخزنة
+                مباشرة دون الرجوع إلى الخادم، بينما تُستخدم آليات التحقق (Validation)
+                للتأكد من أن المحتوى ما زال محدثًا باستخدام ترويسات مثل ETag أو Last-Modified.
             </p>
         </section>
 
         <section class="box images-box">
-            <h2>Group Members</h2>
+            <h2>أعضاء المجموعة</h2>
 
-            <div class="ticker">
-                <div class="image-row">
+            <div class="member-list">
 
-                    <figure>
-                        <img src="images/photo.jpg" alt="Kinda's photo">
-                        <figcaption>
-                            <strong>Kinda Yaqoub</strong><br>
-                            ID: 1221893<br>
-                           <span>Computer Science student at Birzeit University.</span>
+                <article class="member-box">
+                    <img src="images/ibrahim.png" alt="صورة إبراهيم">
+                    <div class="member-info">
+                        <strong>إبراهيم أبو حنية</strong>
+                        <div>الرقم الجامعي: 1224567</div>
+                        <span>مطور Full Stack متخصص في ASP.NET و React.</span>
+                    </div>
+                </article>
 
-                        </figcaption>
-                    </figure>
+                <article class="member-box">
+                    <img src="images/Kinda.jpeg" alt="صورة كندة">
+                    <div class="member-info">
+                        <strong>كندة يعقوب</strong>
+                        <div>الرقم الجامعي: 1221893</div>
+                        <span>طالبة علم حاسوب في جامعة بيرزيت.</span>
+                    </div>
+                </article>
 
-                    <figure>
-                        <img src="images/" alt="Ibrahim's photo">
-                        <figcaption>
-                            <strong>Ibrahim abu haniaa</strong><br>
-                            ID: 1224567<br>
-                           <span>Computer Science student at Birzeit University.</span>
+                <article class="member-box">
+                    <img src="images/Tawba.jpg" alt="صورة توبة">
+                    <div class="member-info">
+                        <strong>توبة</strong>
+                        <div>الرقم الجامعي: 2345678</div>
+                        <span>طالبة هندسة حاسوب في جامعة بيرزيت.</span>
+                    </div>
+                </article>
 
-                        </figcaption>
-                    </figure>
-
-                    <figure>
-                        <img src="images/" alt="Tawba's photo">
-                        <figcaption>
-                            <strong>Tawba</strong><br>
-                            ID: 2345678<br>
-                           <span>Computer Engineering students at Birzeit University</span>
-
-                        </figcaption>
-                    </figure>
-
-                    <figure >
-                        <img src="images/photo.jpg" alt="">
-                        <figcaption>
-                            <strong>Kinda Yaqoub</strong><br>
-                            ID: 1221893<br>
-                           <span>Computer Science student at Birzeit University.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure >
-                        <img src="images/member2.png" alt="">
-                        <figcaption>
-                            <strong>Ibrahim abu haniaa</strong><br>
-                            ID: 1234567<br>
-                          <span>Computer Science student at Birzeit University.</span>
-                        </figcaption>
-                    </figure>
-
-                    <figure >
-                        <img src="images/member3.jpg" alt="">
-                        <figcaption>
-                            <strong>Tawba</strong><br>
-                            ID: 2345678<br>
-                             <span>Computer Engineering students at Birzeit University</span>
-                        </figcaption>
-                    </figure>
-
-                </div>
             </div>
         </section>
 
         <section class="box">
-            <h2>About Us</h2>
-           <p>
-        We have all worked on several projects across different academic fields during our studies.
-        These projects were part of courses such as C Programming, Java, Data Structures,
-        Algorithms,Data base, and Digital Logic. In addition, we completed courses related to mathematics
-        and physics, including Linear Algebra, Calculus, Discrete Mathematics, and Physics.
-       </p>
-            
-       <p>
-    <strong>Kinda Yaqoub:</strong><br>
-    Kinda has a basic to good background in problem solving and programming, and she is
-    still improving her skills. Recently, she started learning about Quantum Computing
-    and Quantum Science. In her free time, she enjoys playing the guitar and singing.
-     </p>
+            <h2>من نحن</h2>
+            <p>
+                عملنا خلال دراستنا على العديد من المشاريع في مجالات أكاديمية مختلفة.
+                كانت هذه المشاريع ضمن مساقات مثل برمجة C، جافا، هياكل البيانات،
+                الخوارزميات، قواعد البيانات، والمنطق الرقمي.
+                بالإضافة إلى ذلك، أنهينا مساقات في الرياضيات والفيزياء مثل
+                الجبر الخطي، التفاضل والتكامل، الرياضيات المتقطعة، والفيزياء.
+            </p>
 
-     <p>
-        <strong>Ibrahim:</strong><br>
-      Ibrahim information ...
-    </p>
+            <p>
+                <strong>كندة يعقوب:</strong><br>
+                تمتلك كندة خلفية جيدة في حل المشكلات والبرمجة، وتسعى باستمرار إلى تطوير مهاراتها.
+                بدأت مؤخرًا بالتعلم في مجال الحوسبة الكمومية وعلوم الكم.
+                في وقت فراغها، تحب العزف على الغيتار والغناء.
+            </p>
 
-    <p>
-        <strong>Tawba:</strong><br>
-      Tawba information ...
-    </p>
+            <p>
+                <strong>إبراهيم:</strong><br>
+                أنا مطور برمجيات متكامل (Full Stack Developer) أبلغ من العمر 21 عامًا،
+                متخصص في ASP.NET و React. أستمتع ببناء تطبيقات ويب متكاملة من واجهات
+                خلفية إلى واجهات مستخدم حديثة ومتجاوبة.
+                لدي شغف بالكتابة والتعبير عن الأفكار بالكلمات،
+                أحب طيور الببغاء وأكره الحشرات، وأسعى دائمًا لتطوير مهاراتي والعمل على مشاريع هادفة.
+            </p>
 
+            <p>
+                <strong>توبة:</strong><br>
+                طالب هندسة حاسوب يركز على الأنظمة الكهربائية والدوائر.
+                يستمتع بحل المشكلات وتصميم حلول فعالة،
+                خاصة عند الدمج بين العتاد والبرمجيات لبناء أنظمة موثوقة.
+            </p>
         </section>
 
         <section class="box">
-            <h2>Useful Links</h2>
+            <h2>روابط مفيدة</h2>
             <ul class="link-list">
-                <li><a href="register.html">Register Page</a></li>
-                <li><a href="login.html">Login Page</a></li>
+                <li><a href="register.html">صفحة التسجيل</a></li>
+                <li><a href="login.html">صفحة تسجيل الدخول</a></li>
                 <li>
                     <a href="https://www.w3schools.com/python/python_strings.asp" target="_blank">
-                        Python Strings – W3Schools
+                        سلاسل النصوص في بايثون – W3Schools
                     </a>
                 </li>
             </ul>
         </section>
 
         <footer class="box footer-box">
-            <p>ENCS3320 - My Tiny Webserver 25/26</p>
+            <p>ENCS3320 - خادم الويب الصغير 25/26</p>
         </footer>
 
     </div>
