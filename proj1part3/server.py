@@ -16,7 +16,8 @@ import uuid
 sessions = {}
 
 # Defining host AND PORT NUMBER
-host = 'localhost'
+# using 0.0.0.0 TO ALLOW EXTERNAL CONNECTIONS
+host = '0.0.0.0'
 port = 8099
 
 # Creating TCP SOCKET USING IPv4 AND TCP
@@ -101,14 +102,21 @@ while True:
     # Handling CSS FILE REQUEST
     elif page_requested.__contains__(".css"):
 
-        filename = "style.css"
+        # Use the requested filename but sanitize it to avoid path traversal attacks
+        filename = os.path.basename(page_requested)
+        if not os.path.exists(filename):
+            # If that specific CSS file doesn't exist, fall back to the default
+            filename = "style.css"
 
         # Opening CSS FILE AND READING CONTENT
-        with open(filename, "r", encoding="utf-8") as f:
-            file = f.read()
-
-        # Sending CSS FILE WITH TEXT/CSS CONTENT-TYPE
-        response = "HTTP/1.1 200 OK\r\nContent-Type: text/css; charset=utf-8\r\n\r\n" + file
+        try:
+            with open(filename, "r", encoding="utf-8") as f:
+                file = f.read()
+            # Sending CSS FILE WITH TEXT/CSS CONTENT-TYPE
+            response = "HTTP/1.1 200 OK\r\nContent-Type: text/css; charset=utf-8\r\n\r\n" + file
+        except FileNotFoundError:
+            # If neither the requested nor the fallback file exists, return 404
+            response = "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nCSS file not found."
         conn.sendall(response.encode())
 
     # Handling JPG IMAGE REQUEST

@@ -86,6 +86,33 @@ body{
 }
 .box:hover::before{ transform: scaleX(1); }
 
+/* Center page content and make boxes take ~50% of the viewport on larger screens */
+.page-wrapper{ align-items: center; }
+.page-wrapper .box{
+  width: 50%;
+  max-width: 720px;
+  min-width: 320px;
+  box-sizing: border-box;
+}
+
+/* Responsive: use near-full width on smaller screens */
+@media (max-width: 900px){
+  .page-wrapper .box{ width: 92%; min-width: unset; }
+}
+
+/* Accessibility: clearer focus indicator for form fields */
+.form-row input:focus-visible{
+  outline: 3px solid rgba(60,161,168,.12);
+  outline-offset: 2px;
+}
+
+/* Make primary buttons keyboard-focus friendly */
+.primary:focus-visible{
+  outline: 3px solid rgba(33,49,66,.08);
+  outline-offset: 2px;
+  box-shadow: 0 10px 30px rgba(33,49,66,.06);
+}
+
 .welcome-box{
   background: linear-gradient(135deg, var(--navy), var(--teal));
   color: var(--white);
