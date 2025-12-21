@@ -99,41 +99,43 @@ while True:
         response = "HTTP/1.1 200 OK\r\nContent-Type: text/html; charset=utf-8\r\n\r\n" + file
         conn.sendall(response.encode())
 
-    # Handling CSS FILE REQUEST
-    elif page_requested.__contains__(".css"):
-
-        # Use the requested filename but sanitize it to avoid path traversal attacks
-        filename = os.path.basename(page_requested)
-        if not os.path.exists(filename):
-            # If that specific CSS file doesn't exist, fall back to the default
+    elif ".css" in page_requested:
+        # Use the requested filename but sanitize it to avoid path traversal
+        filename = os.path.basename(page_requested).lstrip("/")
+        if not filename:
             filename = "style.css"
-
-        # Opening CSS FILE AND READING CONTENT
+        if not os.path.exists(filename):
+            filename = "style.css"
         try:
             with open(filename, "r", encoding="utf-8") as f:
-                file = f.read()
-            # Sending CSS FILE WITH TEXT/CSS CONTENT-TYPE
-            response = "HTTP/1.1 200 OK\r\nContent-Type: text/css; charset=utf-8\r\n\r\n" + file
+                css = f.read()
+            response = (
+                "HTTP/1.1 200 OK\r\n"
+                "Content-Type: text/css; charset=utf-8\r\n\r\n"
+                + css
+            )
         except FileNotFoundError:
-            # If neither the requested nor the fallback file exists, return 404
             response = "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nCSS file not found."
         conn.sendall(response.encode())
 
     # Handling JPG IMAGE REQUEST
-    elif page_requested.__contains__(".jpg"):
+    elif page_requested.endswith(".jpg"):
 
         filename = "images/Tawba.jpg"
 
         # Opening IMAGE FILE IN BINARY MODE
-        with open(filename, "rb") as f:
-            file = f.read()
-
-        # Sending IMAGE FILE WITH IMAGE/JPG CONTENT-TYPE
-        response = "HTTP/1.1 200 OK\r\nContent-Type: image/jpg\r\n\r\n"
-        conn.sendall(response.encode() + file)
+        try:
+            with open(filename, "rb") as f:
+                file = f.read()
+            # Sending IMAGE FILE WITH IMAGE/JPG CONTENT-TYPE
+            response = "HTTP/1.1 200 OK\r\nContent-Type: image/jpg\r\n\r\n"
+            conn.sendall(response.encode() + file)
+        except FileNotFoundError:
+            response = "HTTP/1.1 404 Not Found\r\nContent-Type: text/plain; charset=utf-8\r\n\r\nImage not found."
+            conn.sendall(response.encode())
 
     # Handling PNG IMAGE REQUEST
-    elif page_requested.__contains__(".png"):
+    elif page_requested.endswith(".png"):
 
         filename = "images/ibrahim.png"
 
@@ -144,7 +146,7 @@ while True:
         conn.sendall(response.encode() + file)
 
     # Handling JPEG IMAGE REQUEST
-    elif page_requested.__contains__(".jpeg"):
+    elif page_requested.endswith(".jpeg"):
 
         filename = "images/Kinda.jpeg"
 
